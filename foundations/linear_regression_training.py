@@ -3,9 +3,23 @@ from numpy.typing import NDArray
 
 
 class Solution:
-    def get_derivative(self, model_prediction: NDArray[np.float64], ground_truth: NDArray[np.float64], N: int, X: NDArray[np.float64], desired_weight: int) -> float:
-        # note that N is just len(X)
-        return -2 * np.dot(ground_truth - model_prediction, X[:, desired_weight]) / N
+    def get_derivative(
+    self,
+    model_prediction: NDArray[np.float64],
+    ground_truth: NDArray[np.float64],
+    N: int,
+    X: NDArray[np.float64],
+    desired_weight: int,
+) -> float:
+        # 1. Sai số của từng mẫu: thực tế trừ dự đoán
+        error = ground_truth - model_prediction
+
+        # 2. Lấy cột dữ liệu tương ứng với trọng số cần tính
+        feature_j = X[:, desired_weight]
+
+        # 3. Tính tổng (sai số * đặc trưng thứ j) qua np.dot rồi lấy trung bình
+        grad = -2.0 * np.dot(error, feature_j) / N
+        return float(grad)
 
     def get_model_prediction(self, X: NDArray[np.float64], weights: NDArray[np.float64]) -> NDArray[np.float64]:
         return np.squeeze(np.matmul(X, weights))
